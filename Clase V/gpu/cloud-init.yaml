@@ -1,0 +1,28 @@
+#cloud-config
+# Droplet GPU para la opción "extrema": el modelo corre en una máquina tuya.
+# - Ollama escucha SOLO en 127.0.0.1: no hay puerto de inferencia expuesto.
+# - El firewall deja entrar únicamente SSH; se llega al modelo por túnel.
+# Usar sobre una imagen GPU de DigitalOcean (trae los drivers de NVIDIA).
+
+package_update: true
+packages: [ufw]
+
+write_files:
+  - path: /etc/systemd/system/ollama.service.d/override.conf
+    content: |
+      [Service]
+      Environment="OLLAMA_HOST=127.0.0.1:11434"
+      Environment="OLLAMA_CONTEXT_LENGTH=32768"
+      Environment="OLLAMA_KEEP_ALIVE=24h"
+
+runcmd:
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow OpenSSH
+  - ufw --force enable
+  - curl -fsSL https://ollama.com/install.sh | sh
+  - systemctl daemon-reload
+  - systemctl restart ollama
+  - sleep 5
+  - ollama pull qwen3:32b
+  - touch /root/LISTO

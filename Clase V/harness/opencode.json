@@ -1,0 +1,79 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "model": "digitalocean/glm-5.3",
+  "small_model": "digitalocean/deepseek-v4-pro-0813",
+  "default_agent": "investigador",
+
+  "share": "disabled",
+  "autoupdate": "notify",
+
+  "permission": {
+    "external_directory": "deny",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "bash": "ask",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.fasta": "deny",
+      "*.pdb": "deny",
+      "*.xtc": "deny"
+    }
+  },
+
+  "provider": {
+    "digitalocean": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "DigitalOcean Serverless Inference",
+      "options": {
+        "baseURL": "https://inference.do-ai.run/v1",
+        "apiKey": "{env:DIGITALOCEAN_INFERENCE_KEY}"
+      },
+      "models": {
+        "glm-5.3": {
+          "name": "GLM-5.3 (DO)",
+          "tools": true,
+          "reasoning": true,
+          "limit": { "context": 1048576, "output": 128000 },
+          "options": { "reasoningEffort": "high" }
+        },
+        "deepseek-v4-pro-0813": {
+          "name": "DeepSeek V4 Pro 0813 (DO)",
+          "tools": true,
+          "limit": { "context": 1048576, "output": 131072 }
+        },
+        "qwen3.8-max": {
+          "name": "Qwen3.8-Max (DO)",
+          "tools": true,
+          "limit": { "context": 1000000, "output": 262144 }
+        }
+      }
+    },
+    "gpu-propio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Droplet GPU propio (por túnel SSH)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "qwen3:32b": {
+          "name": "Qwen3 32B (Ollama en GPU propia)",
+          "tools": true,
+          "limit": { "context": 32768, "output": 8192 }
+        }
+      }
+    }
+  },
+
+  "mcp": {
+    "digitalocean": {
+      "type": "local",
+      "command": ["npx", "-y", "@digitalocean/mcp", "--services", "docs,inference-modelcatalog"],
+      "environment": { "DIGITALOCEAN_API_TOKEN": "{env:DIGITALOCEAN_API_TOKEN}" },
+      "enabled": false
+    }
+  }
+}
