@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "@opencode/plugin": "2.0.20",
+    "effect": "4.0.0-rc.112"
+  }
+}

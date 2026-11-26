@@ -2,11 +2,10 @@
 description: Audita qué salió de la carpeta sellada hacia el modelo. Lee solo auditoria/auditoria.jsonl.
 mode: subagent
 model: digitalocean/deepseek-v4-pro-0813
-permission:
-  "*": deny
-  read:
-    "*": deny
-    "*auditoria/*": allow
+permissions:
+  - { action: "*", resource: "*", effect: deny }
+  - { action: read, resource: "*", effect: deny }
+  - { action: read, resource: "*auditoria/*", effect: allow }
 ---
 Leé auditoria/auditoria.jsonl y reportá:
 

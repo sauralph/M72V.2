@@ -232,11 +232,15 @@ Ver `Clase IV/README.md`, `Clase IV/ml-bridge/README.md` y `Clase IV.md`.
 
 Harness propio con **opencode**, modelos abiertos en **DigitalOcean** (serverless, sin retención) y tus tokens, para analizar datos de investigación no publicados. El modelo ve **resultados, no datos**: los datos viven fuera del proyecto y solo se acceden con herramientas selladas que devuelven agregados y quedan auditadas. Opción extrema: modelo propio en un droplet GPU por túnel SSH.
 
+Requiere **opencode 2.x** (`brew install opencode`); con 1.x las herramientas selladas no cargan.
+
 ```bash
 cd "Clase V"
 python3 harness/generar_datos_demo.py          # datos sintéticos → ~/datos_sellados_demo
+cp -r harness ~/harness-lab && cd ~/harness-lab && git init
+(cd .opencode && npm install)                  # dependencias del plugin sellado
 export DIGITALOCEAN_INFERENCE_KEY=...
-cd harness && opencode debug agent investigador && opencode
+opencode debug agents && opencode
 ```
 
 Ver `Clase V/README.md`, `Clase V/gpu/README.md` y `Clase V.md`.

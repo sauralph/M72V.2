@@ -2,3 +2,4 @@ auditoria/
 corpus/.indice.db
 .opencode/node_modules/
 .env
+.opencode/package-lock.json
