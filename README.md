@@ -7,6 +7,7 @@ npx @marp-team/marp-cli "Clase III.md" -o "Clase III.pdf" --theme ./style/uba.cs
 npx @marp-team/marp-cli "Clase I.md"  -o "Clase I.pdf"  --theme ./style/uba.css --allow-local-files
 npx @marp-team/marp-cli "Clase II.md" -o "Clase II.pdf" --theme ./style/uba.css --allow-local-files
 npx @marp-team/marp-cli "Clase IV.md" -o "Clase IV.pdf" --theme ./style/uba.css --allow-local-files
+npx @marp-team/marp-cli "Clase V.md"  -o "Clase V.pdf"  --theme ./style/uba.css --allow-local-files
 ```
 
 ---
@@ -224,3 +225,18 @@ python3 "Clase IV/ml-bridge/server/ml_bridge.py"   # lo lanza Grok al iniciar se
 ```
 
 Ver `Clase IV/README.md`, `Clase IV/ml-bridge/README.md` y `Clase IV.md`.
+
+---
+
+## Clase V — Investigar sin filtrar
+
+Harness propio con **opencode**, modelos abiertos en **DigitalOcean** (serverless, sin retención) y tus tokens, para analizar datos de investigación no publicados. El modelo ve **resultados, no datos**: los datos viven fuera del proyecto y solo se acceden con herramientas selladas que devuelven agregados y quedan auditadas. Opción extrema: modelo propio en un droplet GPU por túnel SSH.
+
+```bash
+cd "Clase V"
+python3 harness/generar_datos_demo.py          # datos sintéticos → ~/datos_sellados_demo
+export DIGITALOCEAN_INFERENCE_KEY=...
+cd harness && opencode debug agent investigador && opencode
+```
+
+Ver `Clase V/README.md`, `Clase V/gpu/README.md` y `Clase V.md`.

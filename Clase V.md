@@ -106,7 +106,7 @@ El modelo ve **resultados**, no datos. El harness decide la diferencia.
 
 ---
 
-# Modelo de amenazas: por dónde se escapa un dato
+# Por dónde se escapa un dato
 
 | Vía de fuga | Defensa en el harness |
 |---|---|
@@ -366,7 +366,7 @@ export default tool({
 **Lo que *no* viaja**
 
 - Los 215 residuos
-- Los 900 frames por complejo
+- Los 300 frames por complejo
 - La ruta de la carpeta sellada
 - Las claves (están en el entorno)
 
