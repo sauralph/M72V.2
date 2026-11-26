@@ -1,18 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
-
   "model": "digitalocean/glm-5.3",
   "small_model": "digitalocean/deepseek-v4-pro-0813",
   "default_agent": "investigador",
-
   "share": "disabled",
   "autoupdate": "notify",
-
   "permission": {
-    "external_directory": "deny",
-    "webfetch": "deny",
-    "websearch": "deny",
-    "bash": "ask",
     "read": {
       "*": "allow",
       "*.env": "deny",
@@ -20,9 +13,35 @@
       "*.fasta": "deny",
       "*.pdb": "deny",
       "*.xtc": "deny"
-    }
+    },
+    "edit": {
+      "*": "allow",
+      "*opencode.json": "ask",
+      "*.opencode/*": "ask",
+      "*AGENTS.md": "ask",
+      "*tools_py/*": "ask"
+    },
+    "bash": {
+      "*": "allow",
+      "curl *": "ask",
+      "wget *": "ask",
+      "scp *": "ask",
+      "rsync *": "ask",
+      "ssh *": "ask",
+      "nc *": "ask",
+      "git push*": "ask",
+      "rm *": "ask",
+      "*datos_sellados*": "deny",
+      "*DATOS_SELLADOS*": "deny"
+    },
+    "external_directory": {
+      "*": "ask",
+      "~/datos_sellados*": "deny"
+    },
+    "webfetch": "ask",
+    "websearch": "ask",
+    "skill": "ask"
   },
-
   "provider": {
     "digitalocean": {
       "npm": "@ai-sdk/openai-compatible",
@@ -36,18 +55,29 @@
           "name": "GLM-5.3 (DO)",
           "tools": true,
           "reasoning": true,
-          "limit": { "context": 1048576, "output": 128000 },
-          "options": { "reasoningEffort": "high" }
+          "limit": {
+            "context": 1048576,
+            "output": 128000
+          },
+          "options": {
+            "reasoningEffort": "high"
+          }
         },
         "deepseek-v4-pro-0813": {
           "name": "DeepSeek V4 Pro 0813 (DO)",
           "tools": true,
-          "limit": { "context": 1048576, "output": 131072 }
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
         },
         "qwen3.8-max": {
           "name": "Qwen3.8-Max (DO)",
           "tools": true,
-          "limit": { "context": 1000000, "output": 262144 }
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          }
         }
       }
     },
@@ -62,17 +92,27 @@
         "qwen3:32b": {
           "name": "Qwen3 32B (Ollama en GPU propia)",
           "tools": true,
-          "limit": { "context": 32768, "output": 8192 }
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
         }
       }
     }
   },
-
   "mcp": {
     "digitalocean": {
       "type": "local",
-      "command": ["npx", "-y", "@digitalocean/mcp", "--services", "docs,inference-modelcatalog"],
-      "environment": { "DIGITALOCEAN_API_TOKEN": "{env:DIGITALOCEAN_API_TOKEN}" },
+      "command": [
+        "npx",
+        "-y",
+        "@digitalocean/mcp",
+        "--services",
+        "docs,inference-modelcatalog"
+      ],
+      "environment": {
+        "DIGITALOCEAN_API_TOKEN": "{env:DIGITALOCEAN_API_TOKEN}"
+      },
       "enabled": false
     }
   }
